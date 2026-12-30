@@ -1,0 +1,972 @@
+<!doctype html>
+<html lang="zh-CN" data-routine="fcdb097a3666"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon180.png"><meta name="theme-color" content="#f6e6d9"><meta name="apple-mobile-web-app-capable" content="yes"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>2027POS · Routine</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#3c422e;--lime:#d1e030;--cream:#fffaf0;--peach:#f6e6d9;--line:#3c422e50;--muted:#5e614a;--mono:"Courier New",monospace;--display:Georgia,"Times New Roman",serif}
+body{margin:0;background:var(--peach);color:var(--ink);font:15px/1.55 -apple-system,"PingFang SC",sans-serif}
+button,input,textarea,select{font:inherit;color:inherit;background:none;border:0;min-width:0}
+button,header,.brand,.title,.cycle,nav,.item,.kr{display:flex;align-items:center;gap:10px}
+button{cursor:pointer;justify-content:center;min-height:40px;padding:0;font-weight:550}
+button:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid #676986;outline-offset:3px}
+svg{width:21px;height:21px;flex:none}
+header,main{width:min(94%,1020px);margin:auto}
+header,.title{justify-content:space-between}
+header{padding:17px 0;border-bottom:1.5px solid var(--ink)}
+.brand{font:900 42px/.95 var(--display);letter-spacing:-3px;gap:11px}
+.brand i{display:none}
+.brand small,.chip,.top small{font:700 13px var(--mono);letter-spacing:.05em}
+.brand small{transform:rotate(-5deg);border:1.5px solid;padding:4px 8px;border-radius:50%;background:var(--lime)}
+.logo{width:40px;height:40px}
+nav{position:fixed;z-index:3;left:50%;transform:translateX(-50%);bottom:16px;gap:4px;width:min(94%,680px);padding:5px;background:var(--ink);border-radius:50px;border:1.5px solid var(--ink)}
+nav button{flex:1;flex-direction:column;color:var(--cream);gap:3px;font:600 13px var(--mono);min-height:56px;border-radius:36px}
+nav .on{background:var(--lime);color:var(--ink)}
+header{justify-content:center}.brand{align-items:center;display:flex}.logo{background:var(--ink);border-radius:100%;color:var(--lime);padding:7px}
+main{padding:22px 0 120px}.box,dialog{background:var(--cream);border:1.5px solid;border-radius:23px;box-shadow:3px 4px var(--ink);overflow:hidden}
+.hero{background:var(--lime);display:flex;justify-content:space-between;position:relative;padding:24px 30px;align-items:center}
+h1,h2,p{margin:0}h1,h2{font:italic 900 52px/1.1 Georgia;letter-spacing:-2px}h2{font-size:29px;letter-spacing:-1px}
+small,time,.mono{font:700 13px var(--mono)}.hero p{margin-top:10px;font-weight:600}.hero div{position:relative;z-index:1}
+.art{width:42%;height:100%;position:absolute;right:0;bottom:0}
+.week,.row,.head,.line{display:flex;align-items:center;gap:12px}.week{margin:18px 0;gap:5px}.week button{flex:1;border-radius:18px;padding:9px 0;gap:7px;font-size:13px}.week b{font:700 18px Georgia}.week .sel,.dark{background:var(--ink);color:var(--cream)}.week .arrow{flex:0 0 32px;font-size:24px}
+.grid{display:grid;grid-template-columns:1.22fr 1fr;gap:22px;align-items:start}.stack{display:grid;gap:20px}.head{padding:17px 20px;border-bottom:1px solid;justify-content:space-between;background:var(--color,#c5d994)}.head span{font-size:14px;font-weight:600}
+.row{margin:0 18px;min-height:61px;border-bottom:1px solid var(--line);padding:7px 0}.row:last-child{border:none}
+.stretch{flex:1;text-align:left;justify-content:space-between;line-height:1.45}.row small,.row time{color:var(--muted)}.row time{width:46px}.row small{font-weight:400;display:block;margin-top:3px;line-height:1.45}.tick{min-height:26px;height:26px;width:26px;flex:none;border:1.5px solid;border-radius:50%}.done{background:var(--lime)}.past{text-decoration:line-through;opacity:.65}
+.pill{padding:5px 16px;border-radius:30px;border:1px solid;font-size:14px}
+.line{justify-content:space-between;margin:18px 0}.note{padding:17px 20px}.note p{margin-top:8px;font-size:14px}.sheet{padding:20px}
+dialog{color:inherit;width:min(94%,520px);padding:0;overflow:auto;max-height:86dvh}dialog::backdrop{background:#24291e66}dialog .head{position:sticky;top:0;z-index:2}dialog .head button{width:35px;font-size:22px}
+input,textarea,select{border:1px solid;border-radius:12px;background:white;padding:10px;width:100%;display:block;margin:5px 0 14px}textarea{height:125px}summary{cursor:pointer;font-weight:600}details{margin:14px 18px}details p{padding-top:8px}.heat{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.heat button{border-radius:10px;min-height:38px;background:#eee5d8}.heat .done{background:var(--lime)}.heat .sel{outline:2px solid}.hint{font-size:13px;color:var(--muted)}
+@media(hover:hover){button:hover{opacity:.72}}
+@media(max-width:700px){.grid{grid-template-columns:1fr;gap:18px}.brand{font-size:35px}.logo{width:33px;height:33px}header{padding:13px 0}.hero{padding:19px 16px}.hero p{font-size:13px}.art{width:39%;height:auto}h1{font-size:39px}main{padding-top:15px}.week{margin:12px 0}.week button{flex-direction:column;gap:2px;font-size:12px}.week .arrow{flex-basis:20px}.row{margin:0 14px;gap:8px;min-height:55px}.head{padding:12px 15px}.box{border-radius:19px}nav{bottom:6px;width:97%}nav button{font-size:11px;min-height:49px}}
+.timeline{margin-bottom:20px}
+.flow{margin:0 16px;border-bottom:1px solid var(--line)}
+.flow:last-child{border:0}
+.flow>summary{display:flex;align-items:center;gap:12px;min-height:56px;list-style:none}
+.flow>summary::-webkit-details-marker{display:none}
+.flow time{color:var(--muted);min-width:44px}
+.flow summary small{margin-left:auto;white-space:nowrap;font-weight:400}
+.flow>summary:after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:-4px 3px 0 0}
+.flow[open]>summary:after{transform:rotate(225deg);margin-top:4px}
+.flow[open]>summary{color:#526329}
+.flow .row{margin:0;min-height:46px}
+.steps{padding:0 10px 10px;background:#f6f2e6;border-radius:14px;margin-bottom:12px}
+.hstep{width:100%;text-align:left;justify-content:flex-start;font-size:14px;line-height:1.5}
+.hstep .tag{display:inline-block;font:600 11px/1.6 -apple-system,sans-serif;border-radius:6px;padding:1px 7px;background:#c5d994;margin:4px 4px 0 0}
+.hstep .cat{background:#d9d6ec}
+@media(max-width:500px){.flow{margin:0 12px}.flow>summary{gap:7px;font-size:14px}.flow summary small{font-size:11px}.flow time{min-width:39px;font-size:12px}}
+.switch{display:flex;margin:0 auto 20px;max-width:490px;background:var(--cream);border:1.5px solid;padding:4px;border-radius:28px}
+.switch button{flex:1;border-radius:24px}
+.switch [aria-pressed=true]{background:var(--ink);color:var(--lime)}
+.steps li{padding:10px 4px;border-bottom:1px solid var(--line)}
+.steps li:last-child{border:none}
+.steps ol{padding:0 0 0 26px;margin:0}
+.steps li::marker{font:700 13px var(--mono)}
+.steps{padding:8px 16px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.cards h2{font:700 20px -apple-system,sans-serif;letter-spacing:0}
+.habitButton>span:nth-child(2){flex:1}
+.mark{border:1.5px solid;border-radius:50%;width:26px;height:26px;display:grid;place-items:center}
+.ratings,.gallery{display:flex;gap:8px;margin:9px 0;flex-wrap:wrap}
+.ratings button{flex:1;border:1px solid;border-radius:12px}
+.ratings [aria-pressed=true]{background:var(--lime);box-shadow:1px 2px}
+.gallery img{width:92px;height:90px;object-fit:cover;border-radius:12px}
+.gallery button{font-size:13px;width:100%}
+.footer{position:sticky;bottom:0;background:var(--cream);padding:12px 18px;margin:0}
+#notices{position:fixed;z-index:10;top:12px;left:50%;transform:translateX(-50%)}
+.notice{background:var(--ink);color:white;padding:10px 20px;border-radius:24px;margin-bottom:4px}
+.sheet textarea{height:78px}
+@media(max-width:700px){.cards{grid-template-columns:1fr;gap:16px}}
+.habitEntry{display:flex;align-items:flex-start;gap:4px;margin:0 16px;border-bottom:1px solid var(--line);padding:9px 0 12px;scroll-margin-top:12px}
+.habitEntry:last-child{border:0}
+.habitEntry summary{display:flex;align-items:center;gap:11px;list-style:none;min-height:42px}
+.habitEntry summary::-webkit-details-marker{display:none}
+.habitEntry summary:after{content:"›";margin-left:auto;font-size:21px}
+.habitEntry details[open]>summary:after{transform:rotate(90deg)}
+.habitCopy{min-width:0;overflow-wrap:anywhere}
+.habitCopy small{display:block;font:400 13px/1.5 -apple-system,sans-serif;color:var(--muted)}
+.habitEntry details{margin:0;flex:1;min-width:0}
+.habitEntry .desc{font-size:14px;white-space:pre-line;overflow-wrap:anywhere;padding:6px 12px 2px 0}
+.habitEntry .launch{width:44px;height:44px;margin-left:-8px;flex:none}
+.filters,.manageActions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.filters button{border:1px solid var(--line);padding:0 13px;border-radius:22px;font-size:14px}
+.filters [aria-pressed=true]{background:var(--ink);color:var(--cream)}
+.manage{margin:0 16px;border-bottom:1px solid var(--line)}
+.manage:last-child{border:0}
+.manage>summary{display:flex;align-items:center;gap:8px;list-style:none;padding:13px 0}
+.manage>summary::-webkit-details-marker{display:none}
+.manage>summary:after{content:'›';font-size:21px}
+.manage[open]>summary:after{transform:rotate(90deg)}
+.manage .habitCopy{flex:1}
+.state{background:#e8ebcc;border-radius:10px;font-size:12px;padding:2px 8px}
+.description{white-space:pre-wrap;font-size:14px;overflow-wrap:anywhere;margin:0 0 14px}
+.removeHabit{color:#98382c;margin-right:auto;font-size:14px}
+.manageActions{justify-content:flex-end;margin:12px 0}
+@media(max-width:520px){.filters button{padding:0 6px;font-size:12px;flex:auto}}
+.categoryLine{display:grid;grid-template-columns:48px 1fr;gap:10px;align-items:center}
+.categoryLine input[type=color]{height:46px;padding:4px;cursor:pointer}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:12px 0}
+.choices label{display:flex;align-items:center;gap:7px;min-height:36px}
+.choices input{width:18px;height:18px;accent-color:var(--ink);margin:0}
+.fieldPick{margin:18px 0 0;border:1px solid var(--line);border-radius:14px;min-width:0}
+.fieldPick legend{font-weight:700}
+.managerBar{flex-wrap:wrap}
+.managerBar button{font-size:14px}
+@media(max-width:500px){.managerBar{gap:6px}.managerBar button{font-size:13px;padding:4px 9px}}
+.categoryDot{width:11px;height:11px;flex:none;border-radius:50%;border:1px solid #3c422e45}
+.filters:has(.categoryDot) button{flex:none;gap:5px;overflow-wrap:anywhere;max-width:100%;padding:0 10px}
+.period,.metrics{display:flex;align-items:center;justify-content:center;gap:12px;margin:16px auto}
+.period>button:not(.pill){width:40px;font-size:24px}
+.metrics{padding:16px 0;background:var(--cream);border:1px solid;border-radius:18px;gap:0;margin:18px 0 22px}
+.metrics div{flex:1;text-align:center;border-right:1px solid var(--line)}
+.metrics div:last-child{border:none}
+.metrics b{display:block;font:700 clamp(16px,3vw,25px) Georgia}
+.recHeat{text-align:center;gap:4px}
+.recHeat button{flex-direction:column;gap:0;min-height:48px}
+.recHeat button small{height:14px;font-size:10px}
+.logDate{padding:9px 16px;background:#efeadf;font:700 13px var(--mono)}
+.recordsGrid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.recordsGrid .row span{overflow-wrap:anywhere}
+.recordsGrid .row b{flex:none}
+.recordsGrid .row [aria-pressed=true]{background:#e8edb5;border-radius:9px;padding:6px}
+.excerpt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:400;margin-top:5px;font-size:14px}
+@media(max-width:700px){.recordsGrid{grid-template-columns:1fr}.period{gap:4px;font-size:13px}.period .pill{padding:4px 10px}.recHeat button{min-height:42px}.metrics small{font-size:11px}}
+#dayLog>.pill{margin-bottom:12px}#dayLog{min-width:0;scroll-margin-top:12px}</style><aside id="notices" aria-live="polite"></aside>
+<header><div class="brand"><svg class="logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 18h20M6 22h12M5 15a7 7 0 0 1 14 0M12 1v4M2 5l3 3M22 5l-3 3"/></svg>Routine<small>2027POS</small></div></header>
+<style>body{padding-top:env(safe-area-inset-top)}nav{bottom:max(16px,env(safe-area-inset-bottom))}#release{font-size:12px;margin:10px auto 0;color:var(--muted)}#release[hidden]{display:none}</style><button id="release">检查离线状态…</button><main></main><nav></nav><dialog></dialog>
+<script>
+const $=s=>document.querySelector(s),dlg=$('dialog'),key='routine.prototype.1',db=JSON.parse(localStorage.getItem(key)||'{"days":{},"extra":[]}')
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const art=`<svg class="art" viewBox="0 0 400 170" preserveAspectRatio="xMaxYMax meet" stroke="#3c422e" stroke-width="2" fill="none"><circle cx="252" cy="98" r="54" fill="#facb90"/>${Array.from({length:13},(_,i)=>'<path d="M252 33v-14" transform="rotate('+((i-6)*14)+' 252 98)"/>').join('')}<path d="M60 60q12 -5 21 7q3 -12 20 -13M112 33q10 -3 16 6q4 -10 14 -10"/><path fill="#d9d6ec" d="M10 173Q137 53 245 110Q346 59 410 70V175Z"/><path fill="#c6da93" d="M-5 176Q100 77 250 141Q330 100 405 94V175Z"/><path fill="#3c422e" d="M200 178Q315 132 410 127V177"/><path fill="#fffaf0" d="M50 173Q89 143 199 136Q122 125 193 103Q154 124 223 131Q260 141 204 144Q131 151 119 175"/></svg>`
+const names=['Today','Habits','SOPs','Records'],icons=['M3 10L12 3 21 10V21H15V14H9V21H3Z','M21 12A9 9 0 1 1 12 3M8 11L12 15 21 5','M3 5Q8 3 12 6Q16 3 21 5V20Q16 18 12 21Q8 18 3 20ZM12 6V21','M3 12A9 9 0 1 0 6 5L3 8M3 3V8H8M12 7V13L16 15']
+let page=0,date=new Date(),list,logs
+const day=d=>d.toLocaleDateString('sv-SE'),offset=(n,d=date)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12),shift=n=>{date=offset(n);render()},go=n=>{if(n===3)Object.assign(rec,{group:-1,key:'',selected:''});page=n;date=new Date();render();scrollTo(0,0)}
+function contrast(c){
+ if(!/^#[a-f0-9]{6}$/i.test(c))return 'inherit'
+ const lum=c.slice(1).match(/../g).reduce((a,b,i)=>a+Math.pow(parseInt(b,16)/255,2.2)*[.2126,.7152,.0722][i],0)
+ return lum<.18?'#fff':lum>.51?'var(--ink)':'#15170e'
+}
+const head=(a,b,c)=>'<div class="head" style="color:'+contrast(c)+';--color:'+c+'"><h2 style="color:'+contrast(c)+'">'+esc(a)+'</h2><span>'+b+'</span></div>'
+const box=(a,b,c,body)=>'<section class="box">'+head(a,b,c)+body+'</section>'
+const btn=(t,fn,cl='stretch')=>'<button class="'+cl+'" onclick="'+fn+'">'+t+'</button>'
+const row=(a,b,fn)=>'<div class="row">'+btn('<span>'+esc(a)+'<small>'+esc(b)+'</small></span> ↗',fn)+'</div>'
+const checkButtons=(k,t)=>btn(logs[k]?'✓':'',"toggle(\'"+k+"\')",'tick '+(logs[k]?'done':''))+btn(esc(t),"toggle(\'"+k+"\')",logs[k]?'stretch past':'stretch')
+const tick=(k,t)=>'<div class="row">'+checkButtons(k,t)+'</div>'
+const week=()=>'<div class="week">'+btn('‹','shift(-7)','arrow')+Array.from({length:7},(_,i)=>{let n=i-(date.getDay()+6)%7;return btn('一二三四五六日'[i]+'<b>'+offset(n).getDate()+'</b>','shift('+n+')',n?'':'sel')}).join('')+btn('›','shift(7)','arrow')+'</div>'
+const frequencies=['按需','每天','工作日','每周','每月','每月末','每周 N 次']
+const weekdays='日一二三四五六'
+const config=db.settings??={}
+let sopView=false
+
+const data=db.catalog||{}
+const habits=structuredClone(data.habits||{}),flows=structuredClone(data.flows||{})
+function flow(i,s){
+ const items=s.steps||Object.values(s.groups).flat()
+ flows[i]={name:s.name,note:s.when,items,refs:s.refs||[],groups:s.groups,f:({0:1,2:2,4:1,5:1,6:3})[i]||0,time:({0:'07:00',2:'08:30',4:'18:00',5:'19:00'})[i]||'',weekday:6}
+}
+db.extra.forEach((s,j)=>{if(s.type==='习惯')habits[(10+j)+'-0']={name:s.name,note:s.when,f:0};else flow(10+j,s)})
+const all={...habits,...flows}
+for(const k in config)if(all[k])Object.assign(all[k],config[k])
+for(const h of Object.values(habits))if(!h.note)h.note='完成后记录本次执行情况。'
+for(const k of db.deletedHabits||[]){
+ if(habits[k]){delete habits[k];delete all[k]}
+}
+function weekly(h,d=date){
+ const k=Object.keys(habits).find(k=>habits[k]===h)
+ const start=offset(-((d.getDay()+6)%7),d)
+ return Array.from({length:7},(_,i)=>db.days[day(offset(i,start))]?.[k]).filter(Boolean).length
+}
+function due(s,d=date){
+ if(s.paused)return false
+ const w=d.getDay()
+ if(s.f===6)return weekly(s,d)<s.quota||!!db.days[day(d)]?.[Object.keys(habits).find(k=>habits[k]===s)]
+ return s.f===5&&offset(1,d).getDate()===1||s.f===1||s.f===2&&w%6!==0||s.f===3&&w===s.weekday||s.f===4&&d.getDate()===s.num
+}
+const freq=s=>(s.f===6?'本周 '+weekly(s)+' / '+s.quota+' 次':frequencies[s.f])+(s.f===3?weekdays[s.weekday]:s.f===4?s.num+' 日':'')+(s.f&&s.time?' · '+s.time:'')
+const groups=db.groups||['工作学习','健身','阅读','复盘','饮食','财务']
+const palette=db.palette||['#c5d994','#bbd9fa','#facb90','#d9d6ec','#afe1c4','#f3c4b9']
+const sets=[['am','pm','plan','english','learn'],['train','amStretch','stretch','tidy','pet'],['read','notes'],['dailyReview','gratitude','workReview','weekReview','monthReview','collect'],['water','delivery','diet','snack','mealPlan','calories'],['cost','finance']]
+const category=k=>groups.includes(habits[k]?.category)?habits[k].category:groups[sets.findIndex(a=>a.includes(k))]||groups[0]
+const fieldNames={interval:'时间区间',score:'质量评分',notes:'笔记',photos:'照片',quantity:'数量',custom:'自定义字段'}
+function formSpec(k){
+ const defaults=k==='diet'?['score','notes','photos']:k==='snack'?['notes','photos']:k==='read'?['interval','score','notes','quantity']:k===null?['notes']:['interval','score','notes','photos']
+ return habits[k]?.spec||{fields:defaults,unit:k==='read'?'页':'',custom:[]}
+}
+function fieldEditor(k){
+ const spec=formSpec(k)
+ return `<fieldset class="fieldPick"><legend>打卡表单</legend><p class="hint">每天一条记录。不选字段时，只确认完成。</p>
+ <div class="choices">${Object.entries(fieldNames).map(([key,label])=>'<label><input type="checkbox" name="fields" value="'+key+'" '+(spec.fields.includes(key)?'checked':'')+'>'+label+'</label>').join('')}</div>
+ <label id="quantityOptions">数量单位<input name="unit" placeholder="页、杯、公里…" value="${esc(spec.unit)}"></label>
+ <label id="customOptions">字段名称（每行一个）<textarea name="custom" placeholder="书名&#10;章节">${esc(spec.custom.join('\n'))}</textarea></label></fieldset>`
+}
+const sopGroups=db.sopGroups||['日常生活','工作学习','健身','饮食','复盘']
+const sopPalette=db.sopPalette||['#c5d994','#bbd9fa','#facb90','#afe1c4','#d9d6ec']
+const sopCategory=k=>sopGroups.includes(flows[k]?.category)?flows[k].category:sopGroups[({1:3,2:1,3:2,6:4,8:4,9:4,monthlyGuide:4})[k]??0]
+for(const k of db.deletedFlows||[]){delete flows[k];delete all[k]}
+function categoryEditor(){
+ const sop=page===2
+ const namesList=sop?sopGroups:groups,colors=sop?sopPalette:palette
+
+ const items=namesList.map((g,i)=>({name:g,color:colors[i]}))
+ dlg.innerHTML='<form><div class="head"><b>管理分类</b><button type="button" onclick="dlg.close()">×</button></div><div class="sheet"><p class="hint">点击色块修改颜色。改名后，该分类的'+(sop?'流程':'习惯')+'会一起更新。</p><div id="cats"></div><button type="button" class="pill" id="addCat">＋ 新增分类</button><p role="alert"></p></div><div class="footer"><button class="pill dark" style="width:100%">保存分类</button></div></form>'
+ function add(name,color){
+ const row=document.createElement('div')
+ row.className='categoryLine'
+ row.innerHTML='<input type="color" aria-label="分类颜色" value="'+color+'"><input aria-label="分类名称" maxlength="24" required value="'+esc(name)+'">'
+ $('#cats').append(row)
+ return row.lastChild
+ }
+ items.forEach(x=>add(x.name,x.color))
+ $('#addCat').onclick=()=>add('','#cee1ad').focus()
+ dlg.querySelector('form').onsubmit=ev=>{
+ ev.preventDefault()
+ const rows=[...dlg.querySelectorAll('.categoryLine')]
+ const names=rows.map(r=>r.lastChild.value.trim())
+ if(names.some(n=>!n)||new Set(names).size!==names.length){dlg.querySelector('[role=alert]').textContent='请使用不重复的分类名称。';return}
+ for(const [k,h] of Object.entries(sop?flows:habits)){
+ const name=names[namesList.indexOf(sop?sopCategory(k):category(k))]
+ h.category=name
+ ;(config[k]??={}).category=name
+ }
+ namesList.splice(0,namesList.length,...names)
+ colors.splice(0,colors.length,...rows.map(r=>r.firstChild.value))
+ db.groups=groups;db.palette=palette;db.sopGroups=sopGroups;db.sopPalette=sopPalette
+ dlg.close();save()
+ }
+ dlg.showModal();dlg.scrollTop=0
+}
+const weekOrder=[1,2,3,4,5,6,0]
+function reminderFields(h){
+ const opts=(value,label,selected)=>'<option value="'+value+'" '+(String(selected)===String(value)?'selected':'')+'>'+label+'</option>'
+ return '<div id="weeklyReminder"><label>提醒日期<select name="weekReminder">'+opts('','跟随执行日',h.weekReminder)+weekOrder.map(n=>opts(n,'每周'+weekdays[n],h.weekReminder)).join('')+'</select></label></div>'+
+ '<div id="monthlyReminder"><label>提醒日期<select name="monthReminder">'+opts('','跟随执行日',h.monthReminder)+Array.from({length:31},(_,i)=>opts(i+1,'每月 '+(i+1)+' 日',h.monthReminder)).join('')+opts('last','每月最后一天',h.monthReminder)+'</select></label><p class="hint" style="margin:-8px 0 14px">当月没有所选日期时，在当月最后一天提醒。</p></div>'+
+ '<div id="quotaReminder">提醒日期（可多选）<div class="choices">'+weekOrder.map(n=>'<label><input type="checkbox" name="weekDays" value="'+n+'" '+((h.weekDays||weekOrder).includes(n)?'checked':'')+'>周'+weekdays[n]+'</label>').join('')+'</div></div>'
+}
+function reminderLabel(h){
+ if(h.f===3&&h.weekReminder!=null&&h.weekReminder!=='')return '周'+weekdays[h.weekReminder]+' '
+ if([4,5].includes(h.f)&&h.monthReminder)return h.monthReminder==='last'?'月末 ':h.monthReminder+' 日 '
+ if(h.f===6&&h.weekDays?.length)return h.weekDays.length===7?'每天 ':'周'+h.weekDays.map(i=>weekdays[i]).join('、')+' '
+ return ''
+}
+function reminderDue(k,h,d){
+ if(!h.f||h.paused||db.days[day(d)]?.[k])return false
+ if(h.f===6)return (!h.weekDays||h.weekDays.includes(d.getDay()))&&weekly(h,d)<h.quota
+ if(h.f===3){
+ const target=h.weekReminder==null||h.weekReminder===''?h.weekday:Number(h.weekReminder)
+ return d.getDay()===target&&!weekly(h,d)
+ }
+ if(h.f===4||h.f===5){
+ const last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate()
+ const target=h.monthReminder||(h.f===5?'last':h.num)
+ if(d.getDate()!==(target==='last'?last:Math.min(Number(target),last)))return false
+ for(let n=1;n<=d.getDate();n++)if(db.days[day(new Date(d.getFullYear(),d.getMonth(),n))]?.[k])return false
+ return true
+ }
+ return due(h,d)
+}
+const schedule=s=>freq(s)+(s.remind&&s.f?' · 提醒 '+reminderLabel(s)+s.remind:'')
+function entry(k){
+ const h=habits[k],x=logs[k]
+ return `<div class="habitEntry" data-key="${k}"><button class="launch" aria-label="${x?'编辑打卡':'打卡'} · ${esc(h.name)}" onclick="checkin('${k}')"><span class="mark ${x?'done':''}">${x?'✓':''}</span></button><details><summary><span class="habitCopy">${esc(h.name)}<small>${esc(schedule(h))}</small></span></summary><p class="desc">${esc(h.note)}</p></details></div>`
+}
+function habitCards(){
+ let count=0,finished=0
+ const cards=groups.map((g,i)=>{
+ const sorted=Object.keys(habits).filter(k=>category(k)===g&&!habits[k].paused).sort((a,b)=>(habits[a].time||'99').localeCompare(habits[b].time||'99'))
+ const ids=sorted.filter(k=>due(habits[k]))
+ const optional=sorted.filter(k=>!habits[k].f)
+ if(!ids.length&&!optional.length)return ''
+ const n=ids.filter(k=>logs[k]).length
+ count+=ids.length;finished+=n
+ const rows=ids.map(entry).join('')
+ const extra=optional.length?'<details><summary class="hint">按需打卡 · 不计入进度（'+optional.length+'）</summary>'+optional.map(entry).join('')+'</details>':''
+ const total=['am','pm','focus'].reduce((a,k)=>a+(logs[k]?.minutes||0),0)
+ return box(g,ids.length?n+' / '+ids.length:'按需',palette[i],rows+extra+(i===0?'<p class="note hint">专注 · 今日 '+duration(total)+'　周累计 '+duration(totals().minutes)+'</p>':''))
+ })
+ return {count,finished,html:'<div class="cards">'+cards.join('')+'</div>'}
+}
+function photoStore(action,id,file){
+ return new Promise((resolve,reject)=>{
+ const request=indexedDB.open('routine.images',1)
+ request.onupgradeneeded=()=>request.result.createObjectStore('photos')
+ request.onerror=()=>reject(request.error)
+ request.onsuccess=()=>{
+ const conn=request.result,tx=conn.transaction('photos',action==='get'?'readonly':'readwrite'),store=tx.objectStore('photos')
+ const r=action==='put'?store.put(file,id):store[action](id)
+ tx.oncomplete=()=>{conn.close();resolve(r.result)}
+ tx.onabort=()=>{conn.close();reject(tx.error)}
+ }
+ })
+}
+const slots=Array.from({length:48},(_,i)=>String(i>>1).padStart(2,'0')+(i%2?':30':':00'))
+function halfHours(form){
+ for(const input of form.querySelectorAll('input[type=time]')){
+ const select=document.createElement('select'),current=input.value
+ select.name=input.name
+ select.add(new Option('请选择',''))
+ if(current&&!slots.includes(current))select.add(new Option(current+'（原值）',current))
+ for(const t of slots)select.add(new Option(t,t))
+ select.value=current
+ input.replaceWith(select)
+ }
+}
+function minutesAt(t){const [h,m]=t.split(':');return +h*60+Number(m)}
+function checkin(k,recordDate=day(date)){
+ const host=dlg
+ const logDay=db.days[recordDate]
+ const h=habits[k],old=logDay[k],x=old||{},photos=[...(x.photos||[])],pending=new Map(),urls=[]
+ const title=old?.title||h.name
+ const spec=x.spec||(old?{fields:['interval','score','notes','photos'],unit:'',custom:[]}:formSpec(k))
+ const has=f=>spec.fields.includes(f)
+ const isWork=has('interval')&&['am','pm','focus'].includes(k)
+ host.innerHTML=`<form><div class="head"><b>${esc(title)}</b><button type="button" onclick="dlg.close()">×</button></div>
+ <div class="sheet">${page!==3?'':`<p class="hint">${recordDate} · ${esc(h?category(k)+' · '+schedule(h):'历史记录')}</p><p style="margin:8px 0 18px">${esc(x.description||h?.note||'')}</p>`}
+ <section data-field="interval"><div>时间区间${isWork?'':' · 选填'}</div>
+ <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:6px">
+ <label class="hint">开始时间<input type="time" name="start" value="${x.start||''}"></label>
+ <label class="hint">结束时间<input type="time" name="end" value="${x.end||''}"></label></div>
+ <p class="hint" id="elapsed" style="margin:-6px 0 16px"></p>
+ </section><section data-field="score">完成质量 · 选填<div class="ratings">${[1,2,3,4,5].map(n=>'<button type="button" aria-pressed="'+(x.score===n)+'">'+n+'</button>').join('')}</div>
+ <div class="line hint" style="margin:0 0 18px">有待改善<span>达到预期</span><span>非常满意</span></div>
+ </section>
+ ${has('quantity')?'<label>数量 '+esc(spec.unit)+'<input name="quantity" type="number" min="0" step="any" value="'+esc(x.quantity??'')+'"></label>':''}
+ ${has('custom')?spec.custom.map((name,i)=>'<label>'+esc(name)+'<input name="extra'+i+'" value="'+esc(x.extra?.[i]||'')+'"></label>').join(''):''}
+ ${!spec.fields.length?'<p>'+recordDate+' · '+(old?'已完成':'确认已完成这项习惯？')+'</p>':''}
+ <label data-field="notes">Notes · 笔记（选填）<textarea name="notes" placeholder="记下一点过程或感受…">${esc(x.notes||'')}</textarea></label>
+ <section data-field="photos"><label>添加照片 · 保存在本机浏览器<input type="file" accept="image/*" multiple></label><div class="gallery"></div></section><p role="alert"></p></div>
+ <div class="line footer">${old?'<button type="button" id="undo">撤销打卡</button>':'<span></span>'}<button class="pill dark">${old?'保存修改':'确认打卡'}</button></div></form>`
+ const form=host.querySelector('form'),gallery=form.querySelector('.gallery'),alertBox=form.querySelector('[role=alert]')
+ for(const el of form.querySelectorAll('[data-field]'))el.hidden=!has(el.dataset.field)
+ halfHours(form)
+ const {start,end}=form.elements,legacy=x.start?null:x.minutes
+ function interval(){
+ const a=start.value,b=end.value
+ start.required=end.required=!!(a||b||(isWork&&!legacy))
+ const equal=a&&a===b
+ end.setCustomValidity(equal?'结束时间不能与开始时间相同':'')
+ const minutes=a&&b?(minutesAt(b)-minutesAt(a)+1440)%1440:legacy||null
+ form.querySelector('#elapsed').textContent=equal?'请选择不同的起止时间':a&&b?(b<a?'次日结束 · ':'')+'共 '+minutes+' 分钟':!a&&!b&&legacy?'原记录 '+legacy+' 分钟，留空保留原时长':'结束时间早于开始时间时，按跨夜计算'
+ return minutes
+ }
+ start.oninput=end.oninput=interval
+ interval()
+ let score=x.score||0
+ const ratings=form.querySelectorAll('.ratings button')
+ ratings.forEach((b,i)=>b.onclick=()=>{score=score===i+1?0:i+1;ratings.forEach((a,j)=>a.setAttribute('aria-pressed',score===j+1))})
+ async function preview(id){
+ const tile=document.createElement('div')
+ gallery.append(tile)
+ try{
+ const file=pending.get(id)||await photoStore('get',id)
+ if(!tile.isConnected)return;const url=URL.createObjectURL(file);urls.push(url)
+ tile.innerHTML='<a href="'+url+'" target="_blank" rel="noopener"><img src="'+url+'" alt="查看照片"></a>'
+ }catch{tile.textContent='照片不可用'}
+ const remove=document.createElement('button')
+ remove.type='button';remove.textContent='移除';remove.onclick=()=>{photos.splice(photos.indexOf(id),1);pending.delete(id);tile.remove()}
+ tile.append(remove)
+ }
+ photos.forEach(preview)
+ form.querySelector('[type=file]').onchange=e=>{
+ for(const file of e.target.files){
+ if(!file.type.startsWith('image/'))continue
+ const id=crypto.randomUUID();photos.push(id);pending.set(id,file);preview(id)
+ }
+ e.target.value=''
+ }
+ let busy=false
+ host.cleanup=()=>urls.splice(0).forEach(url=>URL.revokeObjectURL(url))
+ dlg.oncancel=e=>{if(busy)e.preventDefault()}
+ dlg.onclose=()=>{host.cleanup();dlg.oncancel=null;dlg.onclose=null}
+ async function commit(next){
+ if(busy)return
+ busy=true;form.inert=true
+ try{
+ if(next)for(const [id,file] of pending)await photoStore('put',id,file)
+ if(next)logDay[k]=next;else delete logDay[k]
+ save()
+ }catch{
+ if(old)logDay[k]=old;else delete logDay[k]
+ for(const id of pending.keys())photoStore('delete',id).catch(()=>{})
+ alertBox.textContent='保存失败，请检查本机存储空间，或移除照片后重试。';form.inert=false;busy=false;return
+ }
+ dlg.close()
+ for(const id of x.photos||[])if(!next||!photos.includes(id))photoStore('delete',id).catch(()=>{})
+ }
+ if(old)form.querySelector('#undo').onclick=()=>{if(confirm('撤销本次打卡并移除它的笔记和照片？'))commit(null)}
+ form.onsubmit=e=>{
+ e.preventDefault()
+ const v=Object.fromEntries(new FormData(form))
+ commit({...x,title,spec,quantity:v.quantity??null,extra:spec.custom.map((_,i)=>v['extra'+i]||''),description:h?.note||x.description,time:x.time||new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'}),start:v.start,end:v.end,minutes:interval(),score,notes:v.notes.trim(),photos})
+ }
+ {dlg.showModal();dlg.scrollTop=0}
+}
+function reminders(){
+ const now=new Date(),keyDay=day(now),clock=now.toTimeString().slice(0,5)
+ if(page!==3&&keyDay!==day(date)&&!dlg.open){date=now;render()}
+ const fired=db.fired??={}
+ for(const [k,h] of Object.entries({...habits,...flows})){
+ if(!h.f||h.remind!==clock||!reminderDue(k,h,now)||fired[k]===keyDay+clock)continue
+ fired[k]=keyDay+clock
+ const notice=document.createElement('button')
+ notice.dataset.habit=k;notice.className='notice';notice.textContent=(flows[k]?'流程提醒 · ':'习惯提醒 · ')+h.name+'　×'
+ notice.onclick=()=>notice.remove();$('#notices').append(notice)
+ try{localStorage.setItem(key,JSON.stringify(db));if(window.Notification?.permission==='granted')new Notification(h.name,{body:h.note})}catch{}
+ }
+}
+let labels={}
+function chooseView(next){sopView=next;render()}
+function switcher(){
+ return '<div class="switch">'+['习惯打卡','今日 SOP'].map((title,i)=>'<button aria-pressed="'+(sopView===!!i)+'" onclick="chooseView('+!!i+')">'+title+'</button>').join('')+'</div>'
+}
+function save(){localStorage.setItem(key,JSON.stringify(db));render();reminders()}
+function totals(){
+ const start=offset(-((date.getDay()+6)%7))
+ let minutes=0,training=0
+ for(let i=0;i<7;i++){
+ const entries=db.days[day(offset(i,start))]||{}
+ minutes+=['am','pm','focus'].reduce((sum,k)=>sum+(entries[k]?.minutes||0),0)
+ if(entries.train)training++
+ }
+ return {minutes,training}
+}
+function duration(m){return Math.floor(m/60)+'h '+m%60+'min'}
+function steps(s){
+ return '<div class="steps">'+Object.entries(s.groups||{'':s.items}).map(([g,v])=>(g?'<b>'+esc(g)+'</b>':'')+'<ol>'+v.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol>').join('')+'</div>'
+}
+function timeline(ids){
+ const rows=ids.map(i=>{
+ const s=flows[i]
+ return '<details class="flow"><summary><time>'+(s.time||'不限')+'</time><span>'+esc(s.name)+' SOP</span><small>'+s.items.length+' 步</small></summary>'+steps(s)+'</details>'
+ }).join('')
+ return box('Timeline','按时间查看','#c5d994',rows||'<p class="note">今天没有安排流程。</p>')
+}
+function references(s){return s.refs.map(k=>'<details><summary>'+esc(data.references[k].split('｜')[0])+'</summary><p>'+esc(data.references[k].split('｜')[1])+'</p></details>').join('')}
+function edit(k,isFlow=!!flows[k]){
+ const s=all[k]||{name:'',note:'',f:0}
+ const options=(a,v)=>a.map((t,i)=>'<option value="'+i+'" '+(i==v?'selected':'')+'>'+t+'</option>').join('')
+ dlg.innerHTML='<form><div class="head"><b>'+(k?'管理':'新建')+(isFlow?' SOP':'习惯')+'</b><button type="button" onclick="dlg.close()">×</button></div><div class="sheet">名称<input name="title" required value="'+esc(s.name)+'">说明<textarea name="note" required>'+esc(s.note)+'</textarea>'+(isFlow?'步骤（每行一项，# 开头为分组）<textarea style="height:190px" name="steps" required>'+esc(s.groups?Object.entries(s.groups).map(([g,v])=>['# '+g,...v].join('\n')).join('\n'):(s.items||[]).join('\n'))+'</textarea>':'')+(isFlow?'流程分类':'习惯分类')+'<select name="category">'+(isFlow?sopGroups:groups).map(g=>'<option '+((isFlow?sopCategory(k):category(k))===g?'selected':'')+'>'+esc(g)+'</option>').join('')+'</select>独立安排<select name="f">'+options(isFlow?frequencies.slice(0,6):frequencies,s.f)+'</select><label id="execWeek">执行星期<select name="weekday">'+options([...weekdays].map(x=>'周'+x),s.weekday??1)+'</select></label><label id="execMonth">执行日期（每月几号）<input type="number" min="1" max="31" name="num" value="'+(s.num||1)+'"></label><label id="quota">每周目标天数<input name="quota" type="number" min="1" max="7" value="'+(s.quota||4)+'"></label><label id="at">开始时间（选填）<input type="time" name="time" value="'+(s.time||'')+'"></label>'+'<div id="rem">'+reminderFields(s)+'提醒时间（留空关闭）<input type="time" name="remind" value="'+(s.remind||'')+'"><p class="hint">仅在页面运行时提醒。允许浏览器通知后可同时收到桌面提示。</p></div>'+(isFlow?'':fieldEditor(k))+'</div><div style="position:sticky;bottom:0;padding:12px;background:var(--cream)"><button class="pill dark" style="width:100%">保存</button></div></form>'
+ let form=dlg.querySelector('form'),e=form.elements
+ halfHours(form)
+ e.f.onchange=()=>{
+ const f=+e.f.value
+ $('#execWeek').hidden=f!==3;$('#execMonth').hidden=f!==4
+ $('#at').hidden=!f;$('#quota').hidden=f!==6
+ $('#rem').hidden=!f
+ $('#weeklyReminder').hidden=f!==3
+ $('#monthlyReminder').hidden=f!==4&&f!==5
+ $('#quotaReminder').hidden=f!==6
+ }
+ e.f.onchange()
+ if(!isFlow){
+ const update=()=>{
+ const fields=new FormData(form).getAll('fields')
+ $('#quantityOptions').hidden=!fields.includes('quantity')
+ $('#customOptions').hidden=!fields.includes('custom')
+ e.custom.required=fields.includes('custom')
+ }
+ form.querySelector('.fieldPick .choices').onchange=update;update()
+ }
+ form.onsubmit=ev=>{
+ ev.preventDefault()
+ let d=new FormData(form),x=Object.fromEntries(d)
+ if(!x.title.trim()||!x.note.trim())return alert('请填写名称和说明')
+ let settings={paused:!!s.paused,name:x.title.trim(),note:x.note,f:+x.f,time:x.time,weekday:+x.weekday,num:+x.num||1}
+ if(isFlow){
+ const items=[],sections=Object.create(null)
+ let group=''
+ for(const line of x.steps.split(/\n/).map(v=>v.trim()).filter(Boolean)){
+ if(line.startsWith('# ')){group=line.slice(2).trim();continue}
+ items.push(line);(sections[group]??=[]).push(line)
+ }
+ if(!items.length)return alert('请至少填写一个步骤')
+ Object.assign(settings,{items,groups:Object.keys(sections).some(Boolean)?sections:null})
+ }
+ if(!isFlow){
+ const fields=d.getAll('fields'),custom=x.custom.split(/\n/).map(v=>v.trim()).filter(Boolean)
+ if(fields.includes('custom')&&(!custom.length||new Set(custom).size!==custom.length))return alert('请填写不重复的字段名称')
+ settings.spec={fields,unit:x.unit.trim(),custom}
+ settings.quota=+x.quota||4
+ }
+ settings.category=x.category;settings.remind=settings.f?x.remind:''
+ settings.weekReminder=x.weekReminder
+ settings.monthReminder=x.monthReminder
+ settings.weekDays=d.getAll('weekDays').map(Number)
+ if(settings.f===6&&settings.remind&&!settings.weekDays.length)return alert('请至少选择一个提醒日期')
+ if(settings.remind&&window.Notification?.permission==='default')Notification.requestPermission().catch(()=>{})
+ if(!k){
+ let steps=isFlow?settings.items:[settings.name]
+ if(!steps[0])return
+ let i=10+db.extra.length
+ db.extra.push({name:settings.name,type:isFlow?'SOP':'习惯',steps,when:x.note})
+ k=isFlow?String(i):i+'-0'
+ if(isFlow)flow(i,db.extra.at(-1));else habits[k]={}
+ all[k]=flows[k]||habits[k]
+ }
+ filterByPage[page]=0;config[k]=settings;Object.assign(all[k],settings)
+ dlg.close();save()
+ }
+ dlg.showModal();dlg.scrollTop=0
+}
+const filterByPage={1:0,2:0}
+function filterTo(n){filterByPage[page]=n;render()}
+function confirmRemoval(k){
+ const sop=!!flows[k],field=sop?'deletedFlows':'deletedHabits'
+ const h=all[k]
+ if(!h)return
+ dlg.innerHTML='<div class="sheet"><b>删除'+(sop?'流程':'习惯')+'「'+esc(h.name)+'」？</b><p class="note">'+(sop?'删除后，流程会从 Today 和 SOPs 移除，提醒也会停止。习惯和打卡记录保持不变。':'删除后将停止提醒，习惯会从 Today 和 Habits 移除。历史打卡、笔记和照片仍保留在 Records。')+'</p><div role="alert"></div><div class="line"><button onclick="dlg.close()">取消</button><button class="pill" style="background:#98382c;color:white" id="removeHabit">确认删除</button></div></div>'
+ $('#removeHabit').onclick=()=>{
+ const removed=[...(db[field]||[]),k]
+ try{localStorage.setItem(key,JSON.stringify({...db,[field]:removed}))}
+ catch{dlg.querySelector('[role=alert]').textContent='无法保存，未删除。请检查浏览器存储空间。';return}
+ db[field]=removed;delete flows[k]
+ delete habits[k];delete all[k]
+ for(const n of document.querySelectorAll('.notice'))if(n.dataset.habit===k)n.remove()
+ dlg.close();render()
+ }
+ dlg.showModal();dlg.scrollTop=0
+}
+function pauseItem(k){
+ const item=all[k]
+ item.paused=!item.paused
+ config[k]={...config[k],paused:item.paused}
+ save()
+}
+function catalog(flowMode){
+ const source=flowMode?flows:habits
+ const ids=Object.keys(source).sort((a,b)=>(source[a].time||'99').localeCompare(source[b].time||'99'))
+ const filter=filterByPage[page]
+ const titles=flowMode?sopGroups:groups
+ const colors=flowMode?sopPalette:palette
+ const classify=flowMode?sopCategory:category
+ const tags=['全部',...titles]
+ const matches=(k,i)=>i===0||classify(k)===titles[i-1]
+ const tabs=tags.map((t,i)=>{
+ const dot=i?'<span class="categoryDot" style="background:'+colors[i-1]+'"></span>':''
+ return '<button aria-pressed="'+(filter===i)+'" onclick="filterTo('+i+')">'+dot+esc(t)+' '+ids.filter(k=>matches(k,i)).length+'</button>'
+ }).join('')
+ const selected=ids.filter(k=>matches(k,filter))
+ const blocks=titles.map((title,i)=>{
+ const keys=selected.filter(k=>{
+ const h=source[k]
+ return classify(k)===title
+ })
+ if(!keys.length)return ''
+ const rows=keys.map(k=>{
+ const h=source[k]
+ const status=h.paused?'暂停中':!h.f?'按需':due(h)?'今日':''
+ const detail=flowMode?h.items.length+' 步 · '+schedule(h):schedule(h)
+ return `<details class="manage"><summary><span class="habitCopy">${esc(h.name)}<small>${esc(detail)}</small></span>${status?'<span class="state">'+status+'</span>':''}</summary>
+ <p class="description">${esc(h.note)}</p>${flowMode?steps(h)+references(h):''}
+ <div class="manageActions">${btn(flowMode?'删除流程':'删除习惯',"confirmRemoval('"+k+"')","removeHabit")}${btn(h.paused?'恢复':'暂停',"pauseItem('"+k+"')",'pill')}${btn(flowMode?'编辑流程':'编辑习惯',"edit('"+k+"')",'pill dark')}</div></details>`
+ }).join('')
+ return box(title,keys.length+' 项',colors[i],rows)
+ }).join('')
+ return '<div class="line managerBar">'+btn('管理分类','categoryEditor()','pill')+btn(flowMode?'＋ 新建 SOP':'＋ 新建习惯','edit(null,'+flowMode+')','pill dark')+'</div><div class="filters">'+tabs+'</div><div class="cards">'+blocks+'</div>'+(blocks?'':'<p class="note">此筛选下暂无'+(flowMode?'流程':'习惯')+'。</p>')
+}
+function routineDirectory(){
+ return JSON.stringify({type:'routine.habits.v1',items:Object.entries(habits).map(([id,h])=>({
+  id,name:h.name,freq:h.f===6?'每周 '+h.quota+' 次':freq(h),paused:!!h.paused
+ }))})
+}
+function exportRoutine(){
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([routineDirectory()],{type:'application/json'}))
+ a.download='Routine-habits.json'
+ document.body.append(a);a.click();a.remove()
+ setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+}
+const rec={monthly:false,group:-1,key:'',selected:'',rows:[]}
+function changeRecords(props){
+ Object.assign(rec,{selected:''},props)
+ render()
+}
+function selectRecordDate(d){
+ changeRecords({selected:rec.selected===d?'':d})
+ if(rec.selected&&matchMedia('(max-width:700px)').matches)$('#dayLog').scrollIntoView({block:'start'})
+}
+function movePeriod(n){
+ date=!n?new Date():rec.monthly?new Date(date.getFullYear(),date.getMonth()+n,1,12):offset(n*7)
+ changeRecords({})
+}
+function recordGroup(k){
+ if(habits[k])return groups.indexOf(category(k))
+ const g=sets.findIndex(keys=>keys.includes(k))
+ if(g>=0)return g
+ return ({breakfast:4,lunch:4,dinner:4,food:4,focus:0,review:3})[k]??groups.length
+}
+function viewRecord(i){
+ const r=rec.rows[i]
+ checkin(r.k,r.d)
+}
+function recordStats(rows){
+ const rated=rows.filter(r=>r.x.score>0)
+ const minutes=rows.reduce((total,r)=>total+(Number(r.x.minutes)||0),0)
+ const avg=rated.length?(rated.reduce((total,r)=>total+Number(r.x.score),0)/rated.length).toFixed(1):'—'
+ return {minutes,avg,rated:rated.length,days:new Set(rows.map(r=>r.d)).size}
+}
+function records(){
+ const month=rec.monthly
+ const start=month?new Date(date.getFullYear(),date.getMonth(),1,12):offset(-((date.getDay()+6)%7))
+ const length=month?new Date(start.getFullYear(),start.getMonth()+1,0).getDate():7
+ const dates=Array.from({length},(_,i)=>day(offset(i,start)))
+ const period=month?start.getFullYear()+' 年 '+(start.getMonth()+1)+' 月':dates[0].replaceAll('-','.')+' – '+dates.at(-1).slice(5).replace('-','.')
+ const allRows=dates.flatMap(d=>Object.entries(db.days[d]||{}).map(([k,x])=>({d,k,x,g:recordGroup(k)}))).reverse()
+ const names=[...groups,'其他']
+ const filters=['全部',...names].map((name,i)=>i===names.length&&!allRows.some(r=>r.g===i-1)&&rec.group!==i-1?'':`<button aria-pressed="${rec.group===i-1}" onclick="changeRecords({group:${i-1},key:''})">${i?'<span class="categoryDot" style="background:'+ (palette[i-1]||'#ddd')+'"></span>':''}${esc(name)}</button>`).join('')
+ const categoryRows=allRows.filter(r=>rec.group<0||rec.group===r.g)
+ const rows=categoryRows.filter(r=>!rec.key||r.k===rec.key)
+ const summary=recordStats(rows)
+ const byHabit=new Map()
+ for(const r of categoryRows){
+ if(!byHabit.has(r.k))byHabit.set(r.k,[])
+ byHabit.get(r.k).push(r)
+ }
+ const summaryItems=[['打卡次数',rows.length],['记录天数',summary.days],['累计时长',summary.minutes?Math.floor(summary.minutes/60)+'h '+summary.minutes%60+'m':'—'],['平均质量',summary.avg]]
+ const stats='<div class="metrics">'+summaryItems.map(([label,v])=>'<div><b>'+v+'</b><small>'+label+'</small></div>').join('')+'</div>'
+ const counts=dates.map(d=>rows.filter(r=>r.d===d).length)
+ const max=Math.max(1,...counts)
+ const heat='<div class="sheet"><div class="heat recHeat">'+[...'一二三四五六日'].map(t=>'<small>'+t+'</small>').join('')+'<i></i>'.repeat((start.getDay()+6)%7)+dates.map((d,i)=>{
+ const n=counts[i]
+ const color=n?['#e2edc0','#c5d994','#d1e030'][Math.ceil(n/max*3)-1]:'#f3ece1'
+ return `<button class="${rec.selected===d?'sel':''}" style="background:${color}" aria-label="${d}，${n} 次" aria-pressed="${rec.selected===d}" onclick="selectRecordDate('${d}')"><b>${Number(d.slice(-2))}</b><small>${n?n+' 次':''}</small></button>`
+ }).join('')+'</div><p class="hint" style="margin-top:12px">点日期查看当天记录，再点一次返回整'+(month?'月':'周')+'。</p></div>'
+ const options=Array.from(byHabit.entries()).sort((a,b)=>b[1].length-a[1].length)
+ rec.options=options.map(([k])=>k)
+ const breakdown=options.map(([k,rs],i)=>{
+ const t=recordStats(rs),units=new Map()
+ for(const {x} of rs)if(x.quantity!==undefined&&x.quantity!==null&&x.quantity!==''){
+ const u=x.spec?.unit||'份'
+ units.set(u,(units.get(u)||0)+Number(x.quantity))
+ }
+ const details=[t.minutes?duration(t.minutes):'',...Array.from(units,([u,n])=>Number(n.toFixed(2))+' '+u),t.rated?'质量 '+t.avg+'/5':''].filter(Boolean)
+ return '<div class="row"><button class="stretch" aria-pressed="'+(rec.key===k)+'" onclick="changeRecords({key:rec.key===rec.options['+i+']?\'\':rec.options['+i+']})"><span>'+esc(habits[k]?.name||rs[0].x.title)+(details.length?'<small>'+esc(details.join(' · '))+'</small>':'')+'</span><b>'+rs.length+' 次</b></button></div>'
+ }).join('')
+ rec.rows=rows.filter(r=>!rec.selected||r.d===rec.selected)
+ let prev=''
+ const feed=rec.rows.map(({d,x,g},i)=>{
+ const heading=prev===d?'':'<div class="logDate">'+d+' · 周'+weekdays[new Date(d+'T12:00:00').getDay()]+'</div>'
+ prev=d
+ const info=[names[g],x.start&&x.end?x.start+'–'+(x.end<x.start?'次日 ':'')+x.end:x.time,x.minutes?x.minutes+' 分钟':'',x.quantity?x.quantity+(x.spec?.unit||''):'',x.score?'质量 '+x.score+'/5':'',x.photos?.length?x.photos.length+' 张图':''].filter(Boolean)
+ const note=[x.notes,...(x.extra||[]).map((v,j)=>v?(x.spec?.custom?.[j]||'')+' '+v:'')].filter(Boolean).join(' · ')
+ return heading+'<div class="row">'+btn('<span>'+esc(x.title)+'<small>'+esc(info.join(' · '))+'</small>'+(note?'<span class="excerpt">'+esc(note)+'</span>':'')+'</span> ›','viewRecord('+i+')')+'</div>'
+ }).join('')
+ const selectedName=rec.key?(habits[rec.key]?.name||byHabit.get(rec.key)?.[0].x.title||'已选习惯'):null
+ const periodNav=`<div class="switch"><button aria-pressed="${!month}" onclick="changeRecords({monthly:false})">按周</button><button aria-pressed="${month}" onclick="changeRecords({monthly:true})">按月</button></div><div class="period"><button aria-label="上一期" onclick="movePeriod(-1)">‹</button><strong>${period}</strong><button aria-label="下一期" onclick="movePeriod(1)">›</button><button class="pill" onclick="movePeriod(0)">本${month?'月':'周'}</button></div>`
+ return periodNav+'<div class="filters">'+filters+'</div>'+(selectedName?btn(esc(selectedName)+' ×',"changeRecords({key:''})",'pill dark'):'')+stats+'<div class="grid recordsGrid"><div class="stack">'+box('Calendar',month?'月历':'周历','#c5d994',heat)+box('Habits','点击筛选 · '+options.length+' 项','#facb90',breakdown||'<p class="note">这段时间没有打卡。</p>')+'</div><div id="dayLog">'+(rec.selected?btn(rec.selected+' × 返回整'+(month?'月':'周'),"changeRecords({})",'pill'):'')+box('Log',rec.rows.length+' 条','#d9d6ec',feed||'<p class="note">没有匹配的记录。</p>')+'</div></div><p class="hint note">时长按已填写的区间累计，质量仅统计已评分的记录。未打卡的日期不推断为未完成。</p>'
+}
+
+function render(){
+ $('#release').hidden=page!==0
+ try{localStorage.setItem('routine.habits.v1',routineDirectory())}catch{}
+ logs=db.days[day(date)]??={}
+ for(let k in habits)labels[k]=habits[k].name
+ $('nav').innerHTML=names.map((n,i)=>btn('<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" fill="none"><path d="'+icons[i]+'"/></svg>'+n,'go('+i+')',i===page?'on':'')).join('')
+ let body='',sub=''
+ if(page===0){
+ body=switcher()
+ const ordered=obj=>Object.keys(obj).filter(k=>due(obj[k])).sort((a,b)=>(obj[a].time||'99').localeCompare(obj[b].time||'99'))
+ if(sopView){
+ const ids=ordered(flows)
+ sub='今日流程 · '+ids.length+' 项'
+ body+=timeline(ids)
+ }else{
+ const cards=habitCards()
+ sub='今日打卡 '+cards.finished+' / '+cards.count
+ body+=cards.html||'<p>今天没有安排习惯。可在 Habits 新建，或从右上角「备份」恢复。</p>'
+ }
+ }else if(page<3){
+ sub=page===1?'习惯管理 · 分类、频率与提醒':'流程管理 · 分类、步骤与提醒';body=catalog(page===2)+(page===1?'<button class="pill" style="margin:20px auto" onclick="exportRoutine()">导出习惯清单给 Compass</button>':'')
+ }else{
+ sub=rec.monthly?'月度打卡记录':'每周打卡记录'
+ body=records()
+ }
+ $('main').innerHTML='<section class="box hero"><div><small>'+day(date).replaceAll('-',' / ')+' · 周'+weekdays[date.getDay()]+'</small><h1>'+names[page]+'</h1><p>'+sub+'</p></div>'+art+'</section><br>'+body
+
+}
+render()
+setInterval(reminders,15000);reminders()
+</script><!-- POS backup start -->
+<style>
+header{position:relative}
+#backupOpen{position:absolute;right:0;border:1px solid;border-radius:22px;padding:0 13px;font:600 14px system-ui;min-height:35px}
+#backupUI{width:min(92%,475px);max-height:86dvh;overflow:auto;padding:22px;color:var(--ink);background:var(--cream);border:1.5px solid;border-radius:22px;box-shadow:3px 4px var(--ink);font:15px/1.55 system-ui}
+#backupUI [hidden]{display:none!important}
+#backupUI h2{font:700 21px system-ui;letter-spacing:0;margin:0}
+#backupUI p{margin:12px 0;white-space:pre-line;overflow-wrap:anywhere}
+#backupUI .bh{display:flex;align-items:center;justify-content:space-between}
+#backupUI button{border-radius:22px;padding:8px 14px;min-height:40px;font:600 14px system-ui;cursor:pointer}
+#backupUI .action{width:100%;border:1px solid var(--ink);margin-top:10px}
+#backupUI .primary{background:var(--lime)}
+#backupUI .danger{background:#923f32;color:white}
+#backupUI .fine{font-size:13px;color:var(--muted)}
+#backupUI .summary{background:#f3e8db;padding:14px;border-radius:14px}
+#backupUI button:disabled{opacity:.45}
+#backupUI [role=status]{font-size:14px;font-weight:600}
+@media(max-width:480px){header{justify-content:flex-start!important}#backupOpen{padding:0 10px;font-size:13px}.brand{gap:6px;font-size:30px}}
+@media(max-width:340px){header .brand small{display:none}}
+</style>
+<dialog id="backupUI" aria-labelledby="backupTitle">
+<div class="bh"><h2 id="backupTitle">备份与恢复</h2><button id="backupClose" aria-label="关闭">✕</button></div>
+<p class="summary" id="backupCurrent"></p>
+<p class="fine">文件未加密，请妥善保管。仅导入自己导出的完整备份。</p>
+<button class="action primary" id="backupExport">导出完整备份</button>
+<button class="action" id="backupPick">选择备份文件</button>
+<input hidden type="file" id="backupFile">
+<button hidden class="action" id="backupUndo">查看恢复前的本机快照</button>
+<details hidden id="backupPaste"><summary style="padding:14px 0;cursor:pointer">改用粘贴备份文本</summary>
+<label>仅限无照片的 Routine 备份。含照片请选原始 .pos 文件。
+<textarea id="backupText" style="width:100%;font-size:16px" rows="3" spellcheck="false" autocorrect="off" autocapitalize="off"></textarea></label>
+<button class="action" id="backupCheck">校验粘贴内容</button></details>
+<div id="backupPreview" hidden>
+<p class="summary" id="backupIncoming"></p>
+<p>恢复会替换本机此应用的数据，不会合并。建议先导出当前数据。</p>
+<button class="action danger" id="backupApply">确认替换并恢复</button>
+</div>
+<p role="status" id="backupStatus"></p>
+</dialog>
+<script>
+;(()=>{
+ const routine=key==='routine.prototype.1', app=routine?'Routine':'Compass'
+ const el=id=>document.getElementById('backup'+id)
+ const open=document.createElement('button')
+ open.id='backupOpen';open.textContent='备份';open.title='导出与恢复数据'
+ document.querySelector('header').append(open)
+ const dialog=el('UI'),say=t=>el('Status').textContent=t
+ let incoming=null,busy=false
+ const object=x=>x&&typeof x==='object'&&!Array.isArray(x)
+ const array=Array.isArray
+ function requireValid(ok,msg='备份内容不完整或格式不正确。'){if(!ok)throw Error(msg)}
+ const entries=d=>Object.values(d.days).flatMap(v=>Object.values(v))
+ const photoIds=d=>routine?[...new Set(entries(d).flatMap(x=>x.photos||[]))]:[]
+ function summary(d){
+  if(!routine)return d.areas.length+' 个领域 · '+Object.keys(d.krMeta).length+' 项 KR · '+d.projects.length+' 个项目 · '+d.rules.length+' 条原则'
+  const n=entries(d).length
+  const removed=new Set(d.deletedHabits||[]),hidden=new Set(d.deletedFlows||[])
+  const keys=(items,skip)=>Object.keys(items||{}).filter(k=>!skip.has(k)).length
+  const habits=keys(d.catalog?.habits,removed)+d.extra.filter((v,i)=>v.type==='习惯'&&!removed.has((10+i)+'-0')).length
+  const flows=keys(d.catalog?.flows,hidden)+d.extra.filter((v,i)=>v.type!=='习惯'&&!hidden.has(String(10+i))).length
+  return habits+' 个习惯 · '+flows+' 个 SOP · '+n+' 条打卡 · '+photoIds(d).length+' 张照片 · '+d.extra.length+' 项自建内容（含历史）\n包含习惯、SOP、分类、提醒、笔记和打卡设置。'
+ }
+ function reset(){
+  {el('Text').value='';el('Paste').open=false}
+  incoming=null;el('Preview').hidden=true;el('File').value=''
+ }
+ open.onclick=()=>{
+  reset();say('');el('Current').textContent='本机 '+app+'\n'+summary(db)
+  if(!routine)try{
+   const last=Number(localStorage.getItem(key+'.exported'))
+   el('Current').textContent+='\n上次请求导出：'+(last?new Date(last).toLocaleString('zh-CN'):'暂无记录')
+   el('Undo').hidden=!localStorage.getItem(key+'.beforeRestore')
+  }catch{}
+  dialog.showModal();dialog.scrollTop=0
+ }
+ el('Close').onclick=()=>dialog.close()
+ dialog.oncancel=e=>{if(busy)e.preventDefault()}
+ dialog.onclose=reset
+ el('Pick').onclick=()=>{reset();say('');el('File').click()}
+ async function task(action){
+  if(busy)return
+  busy=true;dialog.querySelectorAll('button').forEach(b=>b.disabled=true)
+  try{await action()}catch(e){
+   say(e.name==='QuotaExceededError'?'存储空间不足，无法恢复。请先释放空间。':e.message||'操作失败，请检查文件和本机存储。')
+  }finally{busy=false;dialog.querySelectorAll('button').forEach(b=>b.disabled=false)}
+ }
+ function validate(d){
+  requireValid(object(d))
+  if(!routine){
+   requireValid(typeof d.vision==='string'&&object(d.krMeta)&&array(d.areas)&&d.areas.length&&array(d.goals)&&d.goals.length===d.areas.length&&array(d.projects)&&array(d.rules)&&array(d.habits))
+   requireValid(d.areas.every(array)&&d.rules.every(array)&&d.projects.every(p=>object(p)&&array(p.links)&&array(p.history)))
+   d.goals.forEach((g,i)=>{
+    requireValid(array(g)&&array(g[5])&&/^#[a-f0-9]{6}$/i.test(g[4]))
+    g[5].forEach((_,j)=>requireValid(object(d.krMeta[code(i,j)])))
+   })
+   return
+  }
+  requireValid(array(d.extra)&&object(d.days)&&object(d.settings))
+  if(d.catalog){
+   const c=d.catalog
+   requireValid(object(c.habits)&&object(c.flows)&&object(c.references))
+   for(const [k,v] of Object.entries({...c.habits,...c.flows}))requireValid(/^[\w-]+$/.test(k)&&object(v)&&typeof v.name==='string')
+   for(const v of Object.values(c.flows))requireValid(array(v.items)&&array(v.refs)&&v.refs.every(k=>typeof c.references[k]==='string'))
+  }
+  for(const [dayId,logs] of Object.entries(d.days)){
+   requireValid(/^\d{4}-\d\d-\d\d$/.test(dayId)&&object(logs))
+   for(const [id,x] of Object.entries(logs)){
+    requireValid(/^[\w-]+$/.test(id)&&object(x)&&typeof x.title==='string'&&(!x.photos||array(x.photos)&&x.photos.every(p=>typeof p==='string')))
+    if(x.spec)requireValid(array(x.spec.fields)&&array(x.spec.custom))
+    if(x.extra)requireValid(array(x.extra))
+    for(const t of [x.start,x.end])if(t)requireValid(/^([01]\d|2[0-3]):[0-5]\d$/.test(t))
+    if(x.minutes!=null)requireValid(Number.isFinite(x.minutes))
+    if(x.score!=null)requireValid(Number.isFinite(x.score))
+   }
+  }
+  for(const [id,v] of Object.entries(d.settings)){
+   requireValid(/^[\w-]+$/.test(id)&&object(v)&&(!v.items||array(v.items))&&(!v.groups||Object.values(v.groups).every(array)))
+   if(v.f!=null)requireValid(Number.isInteger(v.f)&&v.f>=0&&v.f<=6)
+   for(const t of [v.time,v.remind])if(t)requireValid(/^([01]\d|2[0-3]):[0-5]\d$/.test(t))
+   for(const n of [v.weekday,v.num,v.quota])if(n!=null)requireValid(Number.isInteger(n))
+   if(v.weekDays)requireValid(array(v.weekDays))
+   if(v.spec)requireValid(array(v.spec.fields)&&array(v.spec.custom))
+  }
+  if(d.fired)requireValid(object(d.fired))
+  if(d.groups)requireValid(d.groups.length>0&&d.groups.length===d.palette?.length)
+  if(d.sopGroups)requireValid(d.sopGroups.length>0&&d.sopGroups.length===d.sopPalette?.length)
+  requireValid(d.extra.every(s=>object(s)&&array(s.steps)))
+  for(const prop of ['groups','sopGroups','deletedHabits','deletedFlows'])if(d[prop])requireValid(array(d[prop]))
+  for(const prop of ['palette','sopPalette'])if(d[prop])requireValid(array(d[prop])&&d[prop].every(c=>/^#[a-f0-9]{6}$/i.test(c)))
+ }
+ // Each file contains an 8-digit manifest size, its SHA-256, UTF-8 JSON, then the original photo bytes.
+ async function digest(blob){
+  requireValid(window.crypto?.subtle,'请在本机浏览器或 HTTPS 页面中操作。')
+  const result=await crypto.subtle.digest('SHA-256',await blob.arrayBuffer())
+  return [...new Uint8Array(result)].map(b=>b.toString(16).padStart(2,'0')).join('')
+ }
+ el('Export').onclick=()=>task(async()=>{
+  say('正在准备备份…')
+  const data=JSON.parse(JSON.stringify(db))
+  if(!routine)data.routineDirectory=routineList()
+  validate(data)
+  const ids=photoIds(data),files=[],images=[]
+  for(const id of ids){
+   say('正在打包照片 '+(images.length+1)+' / '+ids.length)
+   const file=await photoStore('get',id)
+   requireValid(file instanceof Blob,'有打卡照片无法读取，未生成不完整的备份。请在原设备和原浏览器重试。')
+   requireValid(/^image\/[a-z0-9.+-]+$/i.test(file.type),'有照片格式无法识别，未生成备份。')
+   images.push({id,type:file.type,name:file.name,modified:file.lastModified,size:file.size,hash:await digest(file)})
+   files.push(file)
+  }
+  const created=new Date().toISOString()
+  const manifest=new Blob([JSON.stringify({app,created,version:1,data,images})])
+  requireValid(manifest.size<100000000,'备份元数据过大。')
+  const blob=new Blob([String(manifest.size).padStart(8,'0'),await digest(manifest),manifest,...files],{type:'application/octet-stream'})
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(blob);a.download=app+'-'+created.slice(0,19).replaceAll(':','-')+'.pos'
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),120000)
+  if(!routine)try{localStorage.setItem(key+'.exported',String(Date.now()));render()}catch{}
+  say('已请求下载 '+a.download+'。请确认文件已保存。')
+ })
+ async function readBackup(file){
+  if(!routine){
+   requireValid(file.size>0,'文件为空，请先在「文件」中下载到本机。')
+   requireValid(file.size<=32*1024*1024,'文件超过 32 MB，请检查是否选错文件。')
+   const raw=(await file.text()).trim()
+   requireValid(!raw.startsWith('PK'),'这是压缩包，请先在「文件」中解压，再选择 .pos 文件。')
+   requireValid(/^\d{8}[0-9a-f]{64}/.test(raw),'未识别到 Routine 备份头（'+file.size+' 字节）。请核对文件，或粘贴完整备份文本。')
+   file=new Blob([raw])
+  }
+  if(file.size<32*1024*1024)file=new Blob([await file.arrayBuffer()])
+  const header=await file.slice(0,72).text()
+  requireValid(/^\d{8}[0-9a-f]{64}$/.test(header),'请选择完整的 .pos 备份。习惯清单和项目 ZIP 不能用于恢复。')
+  let pos=72+Number(header.slice(0,8))
+  const manifest=file.slice(72,pos)
+  requireValid(pos<=file.size&&await digest(manifest)===header.slice(8),'文件损坏或下载不完整。')
+  const pack=JSON.parse(await manifest.text(),(k,v)=>{
+   requireValid(!['__proto__','prototype','constructor'].includes(k));return v
+  })
+  requireValid(pack.app===app,'应用不匹配。请使用 '+app+' 导出的备份。')
+  requireValid(pack.version===1&&array(pack.images)&&Number.isFinite(Date.parse(pack.created)),'备份版本或格式不支持。')
+  validate(pack.data)
+  const ids=photoIds(pack.data)
+  requireValid(ids.length===pack.images.length)
+  for(const [i,img] of pack.images.entries()){
+   say('正在校验照片 '+(i+1)+' / '+ids.length)
+   requireValid(img.id===ids[i]&&Number.isSafeInteger(img.size)&&img.size>=0&&/^image\/[a-z0-9.+-]+$/i.test(img.type))
+   img.blob=file.slice(pos,pos+img.size,img.type);pos+=img.size
+   requireValid(await digest(img.blob)===img.hash,'照片不完整，请重新导出。')
+  }
+  requireValid(pos===file.size,'文件长度不符，请重新导出。')
+  return pack
+ }
+ el('File').onchange=()=>task(async()=>{
+  const file=el('File').files[0];if(!file)return
+  await preview(file)
+ })
+ {
+  el('Paste').hidden=false
+  el('Text').oninput=()=>{incoming=null;el('Preview').hidden=true;say('')}
+  el('Check').onclick=()=>task(()=>preview(new Blob([el('Text').value])))
+ }
+ async function preview(file){
+  incoming=null;el('Preview').hidden=true
+  say('正在校验文件…')
+  const checked=await readBackup(file)
+  {el('Text').value='';el('Paste').open=false}
+  incoming=checked
+  incoming.previous=localStorage.getItem(key)
+  el('Incoming').textContent='待恢复 · '+app+'\n'+new Date(incoming.created).toLocaleString('zh-CN')+'\n'+summary(incoming.data)
+  el('Preview').hidden=false;say('校验通过，尚未修改本机数据。')
+  el('Apply').scrollIntoView({block:'nearest'})
+ }
+ if(!routine)el('Undo').onclick=()=>task(async()=>{
+  reset()
+  const data=JSON.parse(localStorage.getItem(key+'.beforeRestore'))
+  validate(data)
+  incoming={data,images:[],previous:localStorage.getItem(key)}
+  el('Incoming').textContent='恢复前的本机快照\n'+summary(data)
+  el('Preview').hidden=false
+ })
+ el('Apply').onclick=()=>task(async()=>{
+  if(!incoming)return
+  const {images,data,previous}=incoming
+  const before=photoIds(db),mapped=new Map()
+  // Stage under new IDs. Never overwrite current photos before the single localStorage commit.
+  try{
+   for(const m of images){
+    say('正在恢复照片 '+(mapped.size+1)+' / '+images.length)
+    const id=crypto.randomUUID()
+    const bytes=await m.blob.arrayBuffer()
+    const copy=m.name?new File([bytes],m.name,{type:m.type,lastModified:m.modified}):new Blob([bytes],{type:m.type})
+    await photoStore('put',id,copy)
+    mapped.set(m.id,id)
+    requireValid(await digest(await photoStore('get',id))===m.hash,'照片写入校验失败。')
+   }
+   const next=JSON.parse(JSON.stringify(data))
+   if(routine)for(const x of entries(next))if(x.photos)x.photos=x.photos.map(id=>mapped.get(id))
+   requireValid(previous===localStorage.getItem(key),'本机数据刚刚发生变化，请重新选择备份。')
+   if(!routine&&previous)localStorage.setItem(key+'.beforeRestore',previous)
+   localStorage.setItem(key,JSON.stringify(next))
+   if(!routine)try{localStorage.removeItem(key+'.exported')}catch{}
+  }catch(error){
+   for(const id of mapped.values())await photoStore('delete',id).catch(()=>{})
+   throw error
+  }
+  say('已恢复，正在重新打开应用…')
+  for(const id of before)await photoStore('delete',id).catch(()=>{})
+  location.reload()
+ })
+})()
+</script>
+<!-- POS backup end -->
+<script>;(()=>{
+ const label=document.getElementById('release'),version=document.documentElement.dataset.routine
+ if(location.protocol==='file:'||!navigator.serviceWorker){label.textContent='本地预览 · 安装请使用 HTTPS';return}
+ const sw=navigator.serviceWorker
+ let reg,pending=false
+ function refresh(){
+  if(!pending||document.hidden||document.querySelector('dialog[open]')||document.activeElement?.matches('input,textarea,select'))return
+  pending=false
+  location.reload()
+ }
+ sw.addEventListener('message',e=>{
+  if(!e.data?.routineRevision)return
+  pending=e.data.routineRevision!==version
+  label.textContent=pending?'新版已就绪，关闭编辑窗口后更新':'离线可用 · '+version
+  refresh()
+ })
+ const ask=()=>sw.controller?.postMessage('revision')
+ sw.addEventListener('controllerchange',ask)
+ async function check(){
+  if(!reg||document.hidden)return
+  try{if(navigator.onLine)await reg.update()}catch{}
+  ask()
+ }
+ label.onclick=check
+ sw.register('./sw.js',{updateViaCache:'none'}).then(async r=>{
+  reg=r
+  await sw.ready
+  ask()
+ }).catch(()=>label.textContent='离线缓存不可用，请检查网络')
+ document.addEventListener('visibilitychange',()=>{refresh();check()})
+ document.addEventListener('close',()=>setTimeout(refresh,250),true)
+ window.addEventListener('online',check)
+ setInterval(check,900000)
+})()
+</script></html>
